@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<div class="main-container">
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay">
+            <img src="{{ url_for('static', filename='assets/image2.jpg') }}" alt="banner image 1">
+        </div>
+    </section>
+
+    <!-- Intro Section -->
+    <section class="intro">
+        <div class="logo">
+            <img src="{{ url_for('static', filename='assets/logo.png') }}" alt="logo 1">
+        </div>
+
+        <div class="intro-text">
+            <h2>Title</h2>
+            <h4>Subtitle</h4>
+            <p>
+                Bigot tutoring + quiz/games + booking
+            </p>
+        </div>
+    </section>
+
+    <!-- Cards Section -->
+<section class="cards">
+    <a href="index.html" class="card">
+        <img src="{{ url_for('static', filename='assets/image1.jpg') }}" alt="Card 1">
+        <h3>Learn more about GibJonn</h3>
+        <p>wow</p>
+        <span class="card-link">Index page</span>
+    </a>
+
+    <a href="quizzes.html" class="card">
+        <img src="{{ url_for('static', filename='assets/image1.jpg') }}" alt="Card 2">
+        <h3>Take quizzes</h3>
+        <p>Lean more with quizzes</p>
+        <span class="card-link">Quizzes page</span>
+    </a>
+
+    <a href="signup.html" class="card">
+        <img src="{{ url_for('static', filename='assets/image1.jpg') }}" alt="Card 3">
+        <h3>Sign up now</h3>
+        <p>SIgn up to do more stuff</p>
+        <span class="card-link">Sign up page</span>
+    </a>
+</section>
+
+
+
+{% endblock %}

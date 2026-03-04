@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+Sign up
+
+<div class="container">
+    <form class="mainForm" action="{{ url_for('signup') }}" method="POST">
+        <label for="email">Email</label>
+        <input type="email" placeholder="Email" name="email" required>
+
+        <label for="username ">Username</label>
+        <input type="text" placeholder="Username" name="username" required>
+
+        <label for="password ">Password</label>
+        <input type="password" placeholder="Password" name="password" required>
+        
+        <label for="age">Age</label>
+        <input type="date" placeholder="Age" name="age" required>
+
+        <label>
+  <input type="checkbox" name="terms" required> I agree to the Terms and Conditions
+</label>
+
+    
+            
+                <a href="{{ url_for('index') }}">Forgot password?</a>
+
+            <input type="submit" value="Login">
+
+            <div style="margin-top: 12px;">
+                Already have have an account? <a href="{{ url_for('signup') }}">Sign Up</a>
+            </div>
+        </form>
+
+        {% if error %}
+        <div class="errorMessage">
+            {{ error }}
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+
+
+
+{% endblock %}

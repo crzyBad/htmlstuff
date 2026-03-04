@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Quizzes{% endblock %}
+
+{% block content %}
+
+
+    <div class="row g-4">
+        {% for item in quiz_list %}
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            {% if item.first_question_id %}
+            <a href="{{ url_for('start_quiz', quiz_id=item.quiz.quiz_id) }}" class="card">
+                <h3>{{ item.quiz.title }}</h3>
+                <p>{{ item.quiz.description }}</p>
+                <span class="card-link">Start Quiz</span>
+            </a>
+            {% else %}
+            <div class="card" style="opacity:0.5; cursor: not-allowed;">
+                <h3>{{ item.quiz.title }}</h3>
+                <p>No questions yet</p>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
+
+{% endblock %}
